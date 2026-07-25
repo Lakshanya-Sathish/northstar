@@ -5,106 +5,100 @@ import Link from "next/link";
 import ReportPreview from "./ReportPreview";
 import { ArrowRight, Sparkles } from "lucide-react";
 
+const badges = [
+  "⏱ 5 min",
+  "🧠 AI Powered",
+  "🎯 Personalized",
+  "📈 Career Roadmap",
+];
+
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#F7F4EF]">
-      {/* Background Glow */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-[#6E2F45]/10 blur-3xl" />
-        <div className="absolute left-0 bottom-0 h-[400px] w-[400px] rounded-full bg-[#A77B8E]/10 blur-3xl" />
+    <section className="relative overflow-hidden bg-[var(--background)]">
+      {/* Background */}
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-24 bottom-0 h-[420px] w-[420px] rounded-full bg-[var(--primary)]/10 blur-3xl" />
+        <div className="absolute -right-20 top-0 h-[520px] w-[520px] rounded-full bg-[var(--secondary)]/10 blur-3xl" />
+        <div className="absolute left-1/2 top-1/2 h-[350px] w-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent)]/10 blur-3xl" />
       </div>
 
-      <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 pb-20">
-
+      <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-32 pb-20">
         <div className="grid w-full items-center gap-20 lg:grid-cols-2">
 
           {/* Left */}
-
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
             {/* Badge */}
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E8E3DA] bg-white px-4 py-2 text-sm font-medium text-[#6E2F45] shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-medium text-[var(--primary)] shadow-sm">
               <Sparkles size={16} />
               AI Career Intelligence
             </div>
 
             {/* Heading */}
-
-            <h1 className="mt-8 text-5xl font-bold leading-tight text-[#3D352F] md:text-7xl">
-              Discover your
+            <h1 className="mt-8 text-5xl font-bold leading-tight text-[var(--heading)] md:text-7xl">
+              Discover the career
               <br />
-              direction.
+              you're meant to
               <br />
-
-              <span className="text-[#6E2F45]">
-                Build your future.
-              </span>
+              <span className="text-[var(--primary)]">build.</span>
             </h1>
 
             {/* Subtitle */}
-
-            <p className="mt-8 max-w-xl text-lg leading-8 text-[#72685F]">
-              Northstar analyzes your interests, strengths,
-              work style, and career goals to generate
-              personalized career recommendations and a
-              step-by-step roadmap for your future.
+            <p className="mt-8 max-w-xl text-lg leading-8 text-[var(--muted-foreground)]">
+              Northstar uses AI to understand your interests, strengths,
+              personality, and goals—then creates personalized career
+              recommendations with a clear roadmap to help you move forward
+              confidently.
             </p>
 
             {/* CTA */}
-
             <div className="mt-10 flex flex-wrap gap-4">
-
               <Link
                 href="/assessment"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#6E2F45] px-7 py-4 text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-7 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                Start Free Assessment
+                Start Free
 
                 <ArrowRight
                   size={18}
-                  className="transition-transform group-hover:translate-x-1"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
                 />
               </Link>
 
-              <button className="rounded-full border border-[#D9D3CC] bg-white px-7 py-4 font-medium text-[#3D352F] transition hover:shadow-lg">
+              <Link
+                href="#sample-report"
+                className="rounded-full border border-[var(--border)] bg-white px-7 py-4 font-medium text-[var(--heading)] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
                 View Sample Report
-              </button>
-
+              </Link>
             </div>
 
-            {/* Trust */}
-
-            <div className="mt-10 flex flex-wrap gap-6 text-sm text-[#72685F]">
-
-              <span>✓ 14 Questions</span>
-
-              <span>✓ 5 Minutes</span>
-
-              <span>✓ Personalized AI Report</span>
-
+            {/* Trust Badges */}
+            <div className="mt-10 flex flex-wrap gap-3">
+              {badges.map((badge) => (
+                <span
+                  key={badge}
+                  className="rounded-full border border-[var(--border)] bg-white px-4 py-2 text-sm font-medium text-[var(--muted-foreground)] shadow-sm"
+                >
+                  {badge}
+                </span>
+              ))}
             </div>
-
           </motion.div>
 
           {/* Right */}
-
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 35 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{
-              duration: 0.8,
-              delay: 0.2,
-            }}
+            transition={{ duration: 0.8, delay: 0.2 }}
           >
             <ReportPreview />
           </motion.div>
 
         </div>
-
       </div>
     </section>
   );
